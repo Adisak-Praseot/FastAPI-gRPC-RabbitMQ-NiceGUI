@@ -1,0 +1,11 @@
+syntax = "proto3";  // Use proto3 syntax for simplicity.
+message BookOrder {  // Message for order data.
+  string title = 1;  // Book title field.
+  int32 amount = 2;  // Quantity field.
+}
+message Response {  // Simple response message.
+  bool success = 1;  // True if stock update worked.
+}
+service StockService {  // gRPC service definition.
+  rpc UpdateStock(BookOrder) returns (Response);  // RPC to check/deduct stock.
+}
